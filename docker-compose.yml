@@ -1,0 +1,26 @@
+name: fullstack
+services:
+    # 数据库：PostgreSQL
+    postgres:
+        image: postgres:15-alpine
+        container_name: nest_postgres
+        restart: always
+        environment:
+            POSTGRES_USER: admin
+            POSTGRES_PASSWORD: my_strong_password
+            POSTGRES_DB: fullstack_db
+        ports:
+            - "5432:5432"
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+
+    # 缓存：Redis（后续用于存储 Session 或接口限流）
+    redis:
+        image: redis:7-alpine
+        container_name: nest_redis
+        restart: always
+        ports:
+            - "6379:6379"
+
+volumes:
+    postgres_data:

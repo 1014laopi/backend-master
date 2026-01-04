@@ -1,0 +1,28 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// 用户表
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String   // 存储加密后的哈希值
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  
+  // 关联字段
+  roleId    Int
+  role      Role     @relation(fields: [roleId], references: [id])
+}
+
+// 角色表
+model Role {
+  id    Int    @id @default(autoincrement())
+  name  String @unique // 如: admin, editor, user
+  users User[]
+}
